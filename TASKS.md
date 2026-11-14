@@ -136,7 +136,7 @@ Account → API Tokens); daily digest via `scripts/digest_scheduler.py` (APSched
 4. **Browsing-import schedule:** nightly **Windows Task Scheduler** job that reads a *temp copy* of the browser History DB
    (browser may stay open) and retries on a locked file; the server is not required to be running.
 
-- [ ] **Link projects to their local folders** (Projects page → Link folder) — link the three rows above that have a path
+- [x] <!-- done: 2026-11-14 --> **Link projects to their local folders** (Projects page → Link folder) — link the three rows above that have a path
       (`devbrain`, `quantcru`, `playcru`); `musicplayer`, `ntbilling` and `general` have no local repo. Prerequisite for
       [[Phase 46]] Step 2 (and for indexing the code graph in P2).
 
