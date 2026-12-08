@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 vi.mock('../../db/pool.js', () => ({ pool: { query: vi.fn() } }))
 vi.mock('../../services/timeTracking.js', () => ({
@@ -25,7 +25,12 @@ function getHandler(routePath: string, method: 'get' | 'post' | 'delete') {
 }
 const fakeRes = () => ({ status: vi.fn().mockReturnThis(), json: vi.fn() })
 
-beforeEach(() => { vi.resetAllMocks() })
+beforeEach(() => {
+  vi.resetAllMocks()
+  // The route derives its default `from` from the real clock, so pin it to the mocked todayLocal().
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-13T12:00:00Z') })
+})
+afterEach(() => { vi.useRealTimers() })
 
 describe('GET /api/time', () => {
   const REPORT = { rows: [], by_source: [] }
